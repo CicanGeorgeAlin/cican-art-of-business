@@ -131,3 +131,10 @@ a:focus-visible,button:focus-visible{
   .hero h1{font-size:3rem}
   .section-heading h2{font-size:2.5rem}
 }
+
+
+/* Official CICAN social profiles */
+.social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.social-links a{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 10px var(--mono);text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
+.social-links a:hover{background:var(--ink);color:white;transform:translateY(-2px)}
+@media(max-width:680px){.social-links{gap:8px}.social-links a{font-size:9px;padding:9px 11px}}
