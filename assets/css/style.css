@@ -24,3 +24,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:4px}
 .gallery-dot.is-active{background:#111;transform:scale(1.25)}
 .gallery-count{font:500 8px var(--mono);letter-spacing:.08em;margin-left:auto}
 @media(prefers-reduced-motion:reduce){.gallery-slide{transition:none}}
+
+/* Optional YouTube music player — starts only after visitor interaction */
+.music-panel{margin-top:12px;border-top:1px solid #111;padding-top:10px}
+.music-play{display:flex;align-items:center;gap:12px;width:100%;padding:8px 2px;border:0;background:#fff;color:#111;text-align:left;cursor:pointer}
+.music-play-icon{width:32px;height:32px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;font-size:11px;padding-left:2px}
+.music-play strong,.music-play small{display:block}
+.music-play strong{font:600 9px var(--mono);letter-spacing:.08em}
+.music-play small{margin-top:4px;font:400 7px var(--mono);letter-spacing:.08em;color:#666}
+.music-play:hover .music-play-icon{background:#111;color:#fff}
+.music-player{aspect-ratio:16/9;width:100%;margin-top:8px;background:#111}
+.music-player iframe{width:100%;height:100%;border:0}

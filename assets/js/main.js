@@ -84,3 +84,22 @@
       touchStartX = null;
     }, {passive:true});
   }
+
+  // Load the official YouTube player only after the visitor presses Play.
+  const musicButton = document.querySelector(".music-play");
+  const musicPlayer = document.querySelector(".music-player");
+  if (musicButton && musicPlayer) {
+    musicButton.addEventListener("click", () => {
+      if (!musicPlayer.querySelector("iframe")) {
+        const player = document.createElement("iframe");
+        player.src = "https://www.youtube-nocookie.com/embed/nTbMvm6CPxE?autoplay=1&rel=0";
+        player.title = "Goodbye My Lover — YouTube music player";
+        player.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        player.allowFullscreen = true;
+        musicPlayer.appendChild(player);
+      }
+      musicPlayer.hidden = false;
+      musicButton.setAttribute("aria-label", "YouTube music player loaded");
+    });
+  }
