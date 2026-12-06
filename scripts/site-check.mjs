@@ -28,7 +28,7 @@ check("Colour-led palette is restored", ["#7048ff", "#ff704d", "#ffd84d", "#b8f2
 check("Responsive tablet and mobile layouts exist", /max-width:\s*950px/.test(css) && /max-width:\s*680px/.test(css));
 check("Reduced-motion preferences are respected", css.includes("prefers-reduced-motion:reduce"));
 check("Mobile navigation supports open, close and Escape", js.includes('querySelector(".menu-toggle")') && js.includes('querySelector(".primary-nav")') && js.includes('event.key === "Escape"'));
-check("Homepage is concise and focused", sectionCount === 6 && ["id=\"idea\"", "id=\"benefit\"", "id=\"how\"", "id=\"contact\""].every((id) => html.includes(id)));
+check("Homepage is a concise four-section landing page", sectionCount === 4 && ["id=\"idea\"", "id=\"how\"", "id=\"contact\""].every((id) => html.includes(id)));
 check("Concept artwork and community work are clearly distinguished", html.includes("concept artwork") && html.includes("distinct from commercial client commissions") && html.includes("Veterans Awareness Dublin 2026"));
 check("Dublin location, founder and community awareness work are represented", html.includes("Dublin, Ireland") && html.includes("CICAN GEORGE ALIN") && html.includes("community projects"));
 check("Photography permission is explicit", html.includes("Photography, access, brand use, printing and publication are agreed"));
