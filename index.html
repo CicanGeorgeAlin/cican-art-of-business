@@ -57,13 +57,26 @@
       </div>
       <figure class="artwork-frame" aria-label="Artwork display space reserved for the founder's selected line-art image">
         <div class="frame-topline"><span>FEATURED ARTWORK</span><span>01 / CICAN</span></div>
-        <div class="frame-window">
-          <div class="frame-placeholder" aria-hidden="true">
-            <svg viewBox="0 0 120 120" role="presentation"><path d="M22 98V22h76v76zM34 84l19-24 13 14 10-12 12 22M43 43h.1M77 43h.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 14h92v92H14z" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 4"/></svg>
-            <span>YOUR ARTWORK GOES HERE</span>
+        <div class="frame-window gallery-window" aria-label="Featured artwork gallery">
+          <div class="gallery-track">
+            <img class="gallery-slide is-active" src="assets/gallery/cican-gallery-01.webp" alt="Black-and-white line art portrait beside the Dublin waterfront" width="1152" height="1536" fetchpriority="high">
+            <img class="gallery-slide" src="assets/gallery/cican-gallery-02.webp" alt="Black-and-white line art smiling portrait on a Dublin riverside walkway" width="1152" height="1536" loading="lazy">
+            <img class="gallery-slide" src="assets/gallery/cican-gallery-03.webp" alt="Black-and-white line art suitcase beside riverside lock railings" width="1152" height="1536" loading="lazy">
+            <img class="gallery-slide" src="assets/gallery/cican-gallery-04.webp" alt="Black-and-white line art suitcase along a Dublin riverside path" width="1152" height="1536" loading="lazy">
           </div>
         </div>
-        <figcaption><span>REAL WORLD → ORIGINAL LINE ART</span><span>IMAGE FRAME RESERVED</span></figcaption>
+        <div class="gallery-controls" aria-label="Gallery controls">
+          <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous artwork">←</button>
+          <div class="gallery-dots" role="group" aria-label="Choose artwork">
+            <button class="gallery-dot is-active" type="button" aria-label="Show artwork 1" aria-pressed="true"></button>
+            <button class="gallery-dot" type="button" aria-label="Show artwork 2" aria-pressed="false"></button>
+            <button class="gallery-dot" type="button" aria-label="Show artwork 3" aria-pressed="false"></button>
+            <button class="gallery-dot" type="button" aria-label="Show artwork 4" aria-pressed="false"></button>
+          </div>
+          <span class="gallery-count" aria-live="polite">01 / 04</span>
+          <button class="gallery-arrow gallery-next" type="button" aria-label="Next artwork">→</button>
+        </div>
+        <figcaption><span>REAL WORLD → ORIGINAL LINE ART</span><span>FOUR FEATURED WORKS</span></figcaption>
       </figure>
       <span class="hero-index" aria-hidden="true">C / 01</span>
     </section>
