@@ -15,7 +15,7 @@ const localAssets = [...html.matchAll(/(?:src|href)="((?:assets\/)[^"]+)"/g)].ma
 const missingAssets = localAssets.filter((path) => !existsSync(path));
 const unsafeLinks = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((match) => match[0]).filter((tag) => !/rel="[^"]*noopener[^"]*"/.test(tag));
 const sectionCount = [...html.matchAll(/<section\b/g)].length;
-check("Brand tagline is consistent in the hero, page title and footer", html.includes("<h1>SEE BUSINESS<br><em>DIFFERENTLY.</em></h1>") && html.includes("<title>CICAN ART OF BUSINESS — See Business Differently.</title>") && html.includes("<p>SEE BUSINESS DIFFERENTLY.</p>"));
+check("Brand tagline is consistent across page and social metadata", html.includes("<h1>SEE BUSINESS<br><em>DIFFERENTLY.</em></h1>") && html.includes("<title>CICAN ART OF BUSINESS — See Business Differently.</title>") && html.includes("<p>SEE BUSINESS DIFFERENTLY.</p>") && html.includes("twitter:title\" content=\"CICAN ART OF BUSINESS — See Business Differently."));
 check("HTML5 document, title and language", /^<!doctype html>/i.test(html.trim()) && /<title>CICAN ART OF BUSINESS/.test(html) && /<html lang="en">/.test(html));
 check("SEO description, canonical and social metadata", /name="description"/.test(html) && /rel="canonical"/.test(html) && /property="og:title"/.test(html));
 check("Open Graph image, dimensions, alt text and Twitter large card", /property="og:image"/.test(html) && /og:image:width" content="1200"/.test(html) && /og:image:height" content="630"/.test(html) && /og:image:alt/.test(html) && /twitter:card" content="summary_large_image"/.test(html));
@@ -28,9 +28,10 @@ check("Colour-led palette is restored", ["#7048ff", "#ff704d", "#ffd84d", "#b8f2
 check("Responsive tablet and mobile layouts exist", /max-width:\s*950px/.test(css) && /max-width:\s*680px/.test(css));
 check("Reduced-motion preferences are respected", css.includes("prefers-reduced-motion:reduce"));
 check("Mobile navigation supports open, close and Escape", js.includes('querySelector(".menu-toggle")') && js.includes('querySelector(".primary-nav")') && js.includes('event.key === "Escape"'));
-check("Homepage is concise and focused", sectionCount === 6 && ["id=\"idea\"", "id=\"benefit\"", "id=\"how\"", "id=\"contact\""].every((id) => html.includes(id)));
-check("Original concept artwork is clearly labelled", html.includes("fictional concept examples") && html.includes("not completed client work"));
-check("Photography permission is explicit", html.includes("Photography, access, brand use and publication are agreed"));
+check("Homepage is a concise four-section landing page", sectionCount === 4 && ["id=\"idea\"", "id=\"how\"", "id=\"contact\""].every((id) => html.includes(id)));
+check("Concept artwork and community work are clearly distinguished", html.includes("concept artwork") && html.includes("distinct from commercial client commissions") && html.includes("Veterans Awareness Dublin 2026"));
+check("Dublin location, founder and community awareness work are represented", html.includes("Dublin, Ireland") && html.includes("CICAN GEORGE ALIN") && html.includes("community projects"));
+check("Photography permission is explicit", html.includes("Photography, access, brand use, printing and publication are agreed"));
 check("Founder email and phone are actionable", html.includes("george.cican@gmail.com") && html.includes("mailto:george.cican@gmail.com") && !html.includes("George.cican@gmail.com") && html.includes("0894 872112") && html.includes("tel:+353894872112"));
 check("Typography system and mobile type scale are defined", css.includes("Space Grotesk") && css.includes("DM Serif Display") && /font-size:clamp\(3\.15rem,12\.4vw,5rem\)/.test(css));
 check("Sitemap and robots point to the live website", sitemap.includes("https://cicangeorgealin.github.io/cican-art-of-business/") && robots.includes("Sitemap: https://cicangeorgealin.github.io/cican-art-of-business/sitemap.xml"));
