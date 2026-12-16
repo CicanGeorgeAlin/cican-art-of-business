@@ -1,6 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 const read=(path)=>readFileSync(path,"utf8");
-const html=read("index.html"),css=read("assets/css/style.css"),js=read("assets/js/main.js"),sitemap=read("sitemap.xml"),robots=read("robots.txt");
+const html=read("index.html"),project=read("transformation-project.html"),css=read("assets/css/style.css"),js=read("assets/js/main.js"),sitemap=read("sitemap.xml"),robots=read("robots.txt");
 const checks=[];const check=(name,ok)=>checks.push({name,passed:Boolean(ok)});
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 const anchors=[...html.matchAll(/\bhref="#([^"]+)"/g)].map(x=>x[1]);
@@ -16,7 +16,7 @@ check("No duplicate IDs or broken in-page anchors",new Set(ids).size===ids.lengt
 check("All local assets referenced by HTML exist",assets.every(x=>existsSync(x))&&["assets/gallery/cican-gallery-01.webp","assets/gallery/cican-gallery-02.webp","assets/gallery/cican-gallery-03.webp","assets/gallery/cican-gallery-04.webp"].every(x=>existsSync(x)));
 check("External links opened in new tabs are safe",[...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].every(x=>/rel="[^"]*noopener[^"]*"/.test(x[0])));
 check("Sitemap and robots retain the live canonical site",sitemap.includes("https://cicangeorgealin.github.io/cican-art-of-business/")&&robots.includes("sitemap.xml"));
-for(const x of checks)console.log((x.passed?"PASS":"FAIL")+" — "+x.name);
+check("Transformation Project section and dedicated page are linked",html.includes('id="transformation-project"')&&html.includes("transformation-project.html")&&project.includes("ONE PHOTO.")&&project.includes("A WORLD OF DETAIL."));\ncheck("Transformation episode covers six editorial steps",["Meet the photograph","Watch the transformation","Look closer","Make it personal","Explore accessibility","Invite the community"].every(x=>project.includes(x)));\ncheck("Transformation page preserves consent and accessibility safeguards",project.includes("obtain the necessary permissions")&&project.includes("tested with intended users")&&project.includes("never assume consent"));\ncheck("Transformation page is included in sitemap",sitemap.includes("transformation-project.html"));\nfor(const x of checks)console.log((x.passed?"PASS":"FAIL")+" — "+x.name);
 console.log("\n"+checks.filter(x=>x.passed).length+"/"+checks.length+" checks passed.");
 if(checks.some(x=>!x.passed))process.exitCode=1;
 const extendedSections=["value","accessibility","formats","mission"];
