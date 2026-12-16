@@ -17,7 +17,7 @@ check("All local assets referenced by HTML exist",assets.every(x=>existsSync(x))
 check("External links opened in new tabs are safe",[...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].every(x=>/rel="[^"]*noopener[^"]*"/.test(x[0])));
 check("Sitemap and robots retain the live canonical site",sitemap.includes("https://cicangeorgealin.github.io/cican-art-of-business/")&&robots.includes("sitemap.xml"));
 check("All 15 practical line-art applications are present",["Transform reality","Create colouring books","Teach and explain","Preserve heritage","Keep memories","Build brand identity","Design products","Show how things work","Explore through touch","Invite mindful creativity","Make learning interactive","Tell stories","Transform spaces","Make physical objects","Bring people together"].every(x=>html.includes(x)));
-check("Line art definition and concise history with sources are present",html.includes("What is line art?")&&html.includes("There is no single inventor or starting date")&&html.includes("pmc.ncbi.nlm.nih.gov"));
+check("Line art definition and concise history are present without external history links",html.includes("What is line art?")&&html.includes("There is no single inventor or starting date")&&!html.includes("history-sources")&&!html.includes("khanacademy.org")&&!html.includes("pmc.ncbi.nlm.nih.gov")&&!html.includes("moma.org"));
 check("Value and history sections are linked in navigation",html.includes('href="#uses"')&&html.includes('href="#history"')&&new Set(ids).size===ids.length);
 for(const x of checks)console.log((x.passed?"PASS":"FAIL")+" — "+x.name);
 console.log("\n"+checks.filter(x=>x.passed).length+"/"+checks.length+" checks passed.");
