@@ -31,7 +31,7 @@ check("Tactile graphics and Braille are correctly distinguished", html.includes(
 check("One-billion audience goal is described as an ambition", html.includes("1 BILLION") && html.includes("not a current audience figure or a promise"));
 check("Transformation Project homepage section and dedicated page are linked", html.includes('id="transformation-project"') && html.includes("transformation-project.html") && project.includes("ONE PHOTO.") && project.includes("A WORLD OF DETAIL."));
 check("Transformation episode covers all six editorial steps", ["Meet the photograph", "Watch the transformation", "Look closer", "Make it personal", "Explore accessibility", "Invite the community"].every((phrase) => project.includes(phrase)));
-check("Transformation page preserves consent and accessibility safeguards", project.includes("obtain the necessary permissions") && project.includes("tested with intended users") && project.includes("never assume consent"));
+check("Transformation page preserves consent and accessibility safeguards", project.includes("obtain the necessary permissions") && project.includes("testing with intended users") && project.includes("never assume consent"));
 check("Transformation page social links are safe", [...project.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].every((match) => /rel="[^"]*noopener[^"]*"/.test(match[0])));
 check("Transformation page is included in sitemap", sitemap.includes("transformation-project.html"));
 
