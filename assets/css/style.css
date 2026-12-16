@@ -82,3 +82,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:4px}
  .lineart-history-section{gap:14px}
  .lineart-history-copy p{font-size:11px;line-height:1.55}
 }
+
+
+/* A personal story: a quiet editorial moment, consistent with the site's typography */
+.personal-story-section{padding:42px max(32px,calc((100% - 1080px)/2));border-top:1px solid #111;border-bottom:1px solid #111;display:grid;grid-template-columns:.55fr 1.45fr;gap:8vw;align-items:start;background:#f5f4f0}
+.personal-story-date{display:grid;gap:12px}
+.personal-story-date time{font:500 12px var(--mono);letter-spacing:.14em}
+.personal-story-copy{max-width:680px}
+.personal-story-copy h2{font-size:clamp(34px,4.2vw,48px);line-height:1;letter-spacing:-.065em;margin:0 0 14px}
+.personal-story-copy h2 i{font-family:var(--serif);font-weight:400}
+.personal-story-copy p{font-size:13px;line-height:1.7;color:#444;margin:0 0 10px}
+.personal-story-copy .personal-story-note{font-family:var(--serif);font-size:17px;line-height:1.45;color:#111;margin-top:16px}
+@media(max-width:760px){.personal-story-section{grid-template-columns:1fr;gap:16px;padding-top:38px;padding-bottom:38px}}
+@media(max-width:560px){.personal-story-section{padding:38px 20px}.personal-story-copy h2{font-size:36px}.personal-story-copy p{font-size:12px}}
