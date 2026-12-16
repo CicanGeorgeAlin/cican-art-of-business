@@ -19,3 +19,8 @@ check("Sitemap and robots retain the live canonical site",sitemap.includes("http
 for(const x of checks)console.log((x.passed?"PASS":"FAIL")+" — "+x.name);
 console.log("\n"+checks.filter(x=>x.passed).length+"/"+checks.length+" checks passed.");
 if(checks.some(x=>!x.passed))process.exitCode=1;
+const extendedSections=["value","accessibility","formats","mission"];
+check("Expanded value, accessibility, formats and global mission sections exist",extendedSections.every(id=>html.includes('id="'+id+'"')));
+check("Colour-vision language avoids claiming line art is an automatic fix",html.includes("does not automatically make every image accessible")&&html.includes("avoid relying on colour alone"));
+check("Tactile graphics and Braille are correctly distinguished",html.includes("Braille is a writing system")&&html.includes("raised-line tactile graphic"));
+check("One-billion audience goal is clearly described as an ambition",html.includes("1 BILLION")&&html.includes("not a current audience figure or a promise"));
