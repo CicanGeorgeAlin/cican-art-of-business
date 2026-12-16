@@ -83,3 +83,63 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:4px}
 .source-links a b{font:400 16px var(--sans);flex:none}
 .source-links a:hover span{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.sources-section{padding:65px 20px}.source-links a{font-size:11px}}
+
+/* CICAN signature content series */
+.transformation-section{padding:90px max(32px,calc((100% - 1080px)/2));background:#111;color:#fff}
+.transformation-top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #555;padding-bottom:15px}
+.transformation-top .section-kicker{color:#fff;margin:0}
+.transformation-edition{font:500 8px var(--mono);letter-spacing:.1em;color:#aaa}
+.transformation-title{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:end;padding:54px 0 42px}
+.transformation-title h2{font-size:clamp(42px,6.8vw,82px);line-height:.9;letter-spacing:-.08em;margin:0}
+.transformation-title h2 i{font-family:var(--serif);font-weight:400;letter-spacing:-.05em}
+.transformation-title>p{max-width:390px;color:#ccc;font-size:14px;line-height:1.85;margin:0 0 5px}
+.transformation-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #555;border-left:1px solid #555}
+.transformation-steps article{min-height:180px;padding:22px;border-right:1px solid #555;border-bottom:1px solid #555}
+.transformation-steps article>span{font:500 10px var(--mono);color:#aaa}
+.transformation-steps h3{font:500 11px var(--mono);letter-spacing:.08em;margin:34px 0 11px}
+.transformation-steps p{font-size:12px;line-height:1.8;color:#bbb;margin:0;max-width:290px}
+.transformation-bottom{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:30px}
+.transformation-bottom>div{max-width:520px}
+.transformation-bottom strong{font:500 9px var(--mono);letter-spacing:.1em}
+.transformation-bottom p{font-size:12px;line-height:1.8;color:#bbb;margin:9px 0 0}
+.transformation-bottom .ink-button{background:#fff;color:#111;border-color:#fff;flex:none}
+.transformation-bottom .ink-button:hover{background:#111;color:#fff}
+@media(max-width:760px){.transformation-title{grid-template-columns:1fr;gap:20px}.transformation-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.transformation-section{padding:65px 20px}.transformation-top{align-items:flex-start;flex-direction:column;gap:8px}.transformation-title{padding:38px 0 30px}.transformation-title h2{font-size:clamp(40px,11vw,62px)}.transformation-steps{grid-template-columns:1fr}.transformation-steps article{min-height:0;padding:19px}.transformation-steps h3{margin:22px 0 9px}.transformation-bottom{align-items:flex-start;flex-direction:column;gap:20px}}
+
+.transformation-page-hero{padding:110px max(32px,calc((100% - 1080px)/2)) 85px;background:#111;color:#fff}
+.transformation-page-hero h1{font-size:clamp(54px,9vw,112px);line-height:.86;letter-spacing:-.09em;margin:30px 0}
+.transformation-page-hero h1 i,.episode-section h2 i,.episode-value h2 i,.episode-principles h2 i,.episode-invitation h2 i{font-family:var(--serif);font-weight:400;letter-spacing:-.05em}
+.transformation-page-hero>.section-kicker{color:#bbb}
+.transformation-page-lead{font-size:20px;line-height:1.4;max-width:580px;margin:0 0 16px}
+.transformation-page-copy{font-size:13px;line-height:1.9;color:#ccc;max-width:620px}
+.transformation-page-rule{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:55px;padding-top:18px;border-top:1px solid #555;font:500 9px var(--mono);letter-spacing:.1em}
+.transformation-page-rule b{color:#aaa}
+.episode-section{padding:90px max(32px,calc((100% - 1080px)/2))}
+.episode-section .section-heading h2{font-size:clamp(42px,6vw,68px);line-height:.95;letter-spacing:-.07em}
+.episode-list{margin-top:42px;border-top:1px solid #111}
+.episode-list article{display:grid;grid-template-columns:85px 1fr;gap:25px;padding:27px 0;border-bottom:1px solid #bbb}
+.episode-list article>span{font:500 11px var(--mono);color:#777}
+.episode-list h3{font-size:23px;letter-spacing:-.04em;margin:0 0 9px}
+.episode-list p{font-size:13px;line-height:1.85;color:#555;max-width:700px;margin:0}
+.episode-value{padding:85px max(32px,calc((100% - 1080px)/2));background:#f5f4f0}
+.episode-value h2,.episode-principles h2,.episode-invitation h2{font-size:clamp(42px,6vw,68px);line-height:.95;letter-spacing:-.07em;margin:18px 0 35px}
+.episode-value-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #111;border-left:1px solid #111}
+.episode-value-grid>div{padding:22px;min-height:130px;border-right:1px solid #111;border-bottom:1px solid #111}
+.episode-value-grid b{font:500 10px var(--mono);letter-spacing:.12em}
+.episode-value-grid p{font-size:12px;line-height:1.8;color:#555;margin:15px 0 0}
+.episode-principles{padding:85px max(32px,calc((100% - 1080px)/2))}
+.episode-principles ul{padding:0;margin:30px 0 0;list-style:none;border-top:1px solid #111;max-width:850px}
+.episode-principles li{padding:15px 5px;border-bottom:1px solid #bbb;font-size:13px;line-height:1.6}
+.episode-principles li:before{content:"—";margin-right:15px}
+.episode-invitation{padding:85px max(32px,calc((100% - 1080px)/2));background:#111;color:#fff}
+.episode-invitation>.section-kicker{color:#bbb}
+.episode-invitation>p:not(.section-kicker){max-width:620px;font-size:13px;line-height:1.9;color:#ccc}
+.episode-socials{display:flex;gap:22px;flex-wrap:wrap;margin:28px 0}
+.episode-socials a{font:500 9px var(--mono);letter-spacing:.08em;border-bottom:1px solid #777;padding-bottom:6px}
+.episode-socials a:hover{border-color:#fff}
+.episode-invitation .ink-button{background:#fff;color:#111;border-color:#fff}
+.episode-invitation .ink-button:hover{background:#111;color:#fff}
+.transformation-page footer{background:#fff;color:#111}
+@media(max-width:760px){.episode-value-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.transformation-page-hero{padding:75px 20px 60px}.transformation-page-hero h1{font-size:clamp(48px,12vw,72px)}.transformation-page-rule{gap:9px;font-size:8px}.episode-section,.episode-principles{padding:65px 20px}.episode-list article{grid-template-columns:35px 1fr;gap:12px;padding:22px 0}.episode-list h3{font-size:20px}.episode-value,.episode-invitation{padding:65px 20px}.episode-value-grid{grid-template-columns:1fr 1fr}.episode-value-grid>div{padding:16px;min-height:120px}.episode-socials{gap:15px}}
