@@ -89,3 +89,19 @@ The original website was preserved on branch `baseline/2026-12-16-original`, sta
 ## Founder
 
 **CICAN GEORGE ALIN**
+
+
+## The Transformation Project
+
+The signature content series is built around the idea **ONE PHOTO. A WORLD OF DETAIL.** Each episode follows a real source photograph through six chapters:
+
+1. Meet the photograph and identify its source and context.
+2. Show the creative transformation into original line art.
+3. Explore the visual decisions and details.
+4. Demonstrate suitable uses such as colouring, keepsakes or learning resources.
+5. Investigate accessibility formats only where appropriate, with specialist preparation and user testing.
+6. Invite community responses and suggestions with consent and clear permissions.
+
+The series is not simply a before-and-after reveal. It is a repeatable editorial format for creativity, discovery, education, storytelling and inclusive design. Do not invent source details or imply that a tactile or accessible output has been validated before it has been tested.
+
+Dedicated page: https://cicangeorgealin.github.io/cican-art-of-business/transformation-project.html
