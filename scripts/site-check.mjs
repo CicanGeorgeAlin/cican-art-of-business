@@ -16,7 +16,9 @@ check("No duplicate IDs or broken in-page anchors",new Set(ids).size===ids.lengt
 check("All local assets referenced by HTML exist",assets.every(x=>existsSync(x))&&["assets/gallery/cican-gallery-01.webp","assets/gallery/cican-gallery-02.webp","assets/gallery/cican-gallery-03.webp","assets/gallery/cican-gallery-04.webp"].every(x=>existsSync(x)));
 check("External links opened in new tabs are safe",[...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].every(x=>/rel="[^"]*noopener[^"]*"/.test(x[0])));
 check("Sitemap and robots retain the live canonical site",sitemap.includes("https://cicangeorgealin.github.io/cican-art-of-business/")&&robots.includes("sitemap.xml"));
-const valueList=html.match(/<ul class="lineart-value-list">([\s\S]*?)<\/ul>/);\ncheck("All 15 practical line-art applications are present",Boolean(valueList)&&[...valueList[1].matchAll(/<li>/g)].length===15);\ncheck("National Famine Way illustration is connected to its actual uploaded asset",html.includes("assets/file_00000000a9e081f4a72dbc10b6a00835.png")&&!html.includes("assets/gallery/national-famine-way-line-art.png"));
+const valueList=html.match(/<ul class="lineart-value-list">([\s\S]*?)<\/ul>/);
+check("All 15 practical line-art applications are present",Boolean(valueList)&&[...valueList[1].matchAll(/<li>/g)].length===15);
+check("National Famine Way illustration is connected to its actual uploaded asset",html.includes("assets/file_00000000a9e081f4a72dbc10b6a00835.png")&&!html.includes("assets/gallery/national-famine-way-line-art.png"));
 check("Line art definition and concise history are present without external history links",html.includes("What is line art?")&&html.includes("There is no single inventor or starting date")&&!html.includes("history-sources")&&!html.includes("khanacademy.org")&&!html.includes("pmc.ncbi.nlm.nih.gov")&&!html.includes("moma.org"));
 check("Value and history sections are linked in navigation",html.includes('href="#uses"')&&html.includes('href="#history"')&&new Set(ids).size===ids.length);
 for(const x of checks)console.log((x.passed?"PASS":"FAIL")+" — "+x.name);
