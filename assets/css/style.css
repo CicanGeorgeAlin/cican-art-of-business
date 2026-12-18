@@ -130,3 +130,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:4px}
  .lineart-value-list li{font-size:11px;line-height:1.45;padding:4px 0}
  .social-links a small{font-size:8px}
 }
+
+
+/* Clear, compact bullet points for the 15 line-art uses */
+.lineart-value-list{list-style:disc;columns:3;column-gap:clamp(20px,4vw,48px);padding:16px 0 16px 19px}
+.lineart-value-list li{break-inside:avoid;padding:4px 0 4px 3px;font-size:12px;line-height:1.45}
+.lineart-value-list li::marker{color:#111;font-size:10px}
+@media(max-width:760px){.lineart-value-list{columns:2;column-gap:22px}}
+@media(max-width:420px){.lineart-value-list{columns:1}}
