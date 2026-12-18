@@ -19,7 +19,7 @@ check("Sitemap and robots retain the live canonical site",sitemap.includes("http
 const valueList=html.match(/<ul class="lineart-value-list">([\s\S]*?)<\/ul>/);
 check("All 15 practical line-art applications are present",Boolean(valueList)&&[...valueList[1].matchAll(/<li>/g)].length===15);
 check("National Famine Way illustration is connected to its actual uploaded asset",html.includes("assets/file_00000000a9e081f4a72dbc10b6a00835.png")&&!html.includes("assets/gallery/national-famine-way-line-art.png"));
-check("Line art definition and concise history are present without external history links",html.includes("What is line art?")&&html.includes("There is no single inventor or starting date")&&!html.includes("history-sources")&&!html.includes("khanacademy.org")&&!html.includes("pmc.ncbi.nlm.nih.gov")&&!html.includes("moma.org"));
+check("Concise line art definition and history are present without external history links",html.includes("What is line art?")&&html.includes("Line art uses lines, outlines and patterns")&&html.includes("From early cave drawings to engraving")&&!html.includes("history-sources")&&!html.includes("khanacademy.org")&&!html.includes("pmc.ncbi.nlm.nih.gov")&&!html.includes("moma.org"));
 check("Value and history sections are linked in navigation",html.includes('href="#uses"')&&html.includes('href="#history"')&&new Set(ids).size===ids.length);
 for(const x of checks)console.log((x.passed?"PASS":"FAIL")+" — "+x.name);
 console.log("\n"+checks.filter(x=>x.passed).length+"/"+checks.length+" checks passed.");
